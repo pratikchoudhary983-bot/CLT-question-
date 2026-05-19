@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CLT Exam Revision – Units 3, 4 & 5 | Q&A + MCQ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+:root{--bg:#f5f4f0;--surface:#fff;--surface2:#f0ede6;--accent:#2c5f8a;--accent2:#c0392b;--accent3:#27ae60;--accent4:#8e44ad;--accent5:#e67e22;--text:#1a1a2e;--muted:#555566;--border:#d5d0c8;--code-bg:#1e1e2e;--code-text:#cdd6f4}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:15px}
+header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 60%,#2c5f8a 100%);color:#fff;padding:2.5rem 2rem;text-align:center}
+header h1{font-family:'Merriweather',serif;font-size:clamp(1.4rem,3.5vw,2.4rem)}
+header p{color:rgba(255,255,255,.7);margin-top:.4rem;font-size:.9rem}
+header .badge{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:.2rem .8rem;border-radius:20px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.8rem}
+main{max-width:900px;margin:0 auto;padding:1.5rem}
+.unit-banner{border-radius:12px;padding:1.2rem 1.5rem;color:#fff;margin:2rem 0 1.2rem}
+.unit-banner.u3{background:linear-gradient(135deg,#27ae60,#1a6b3c)}
+.unit-banner.u4{background:linear-gradient(135deg,#8e44ad,#5b2c6f)}
+.unit-banner.u5{background:linear-gradient(135deg,#e67e22,#9e5914)}
+.unit-banner small{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.unit-banner h2{font-family:'Merriweather',serif;font-size:1.3rem;margin-top:.2rem}
+.section-title{font-family:'Merriweather',serif;font-size:1.1rem;color:var(--accent);margin:1.8rem 0 .5rem;padding-bottom:.3rem;border-bottom:2px solid var(--border)}
+.sub-title{font-size:.95rem;font-weight:700;color:var(--text);margin:1rem 0 .4rem}
+.qa-box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.7rem 0}
+.qa-box .q{font-weight:700;color:var(--accent);margin-bottom:.3rem}
+.qa-box .q::before{content:"Q: ";color:var(--accent2)}
+.qa-box .a{color:var(--muted)}
+.qa-box .a::before{content:"Ans: ";font-weight:700;color:var(--accent3)}
+.mcq-box{background:#fff;border:1px solid var(--border);border-left:4px solid var(--accent4);border-radius:8px;padding:1rem 1.2rem;margin:.7rem 0}
+.mcq-box .mcq-q{font-weight:700;color:var(--text);margin-bottom:.4rem}
+.mcq-box .mcq-q::before{content:"MCQ: ";color:var(--accent4)}
+.mcq-box .options{list-style:none;padding:0}
+.mcq-box .options li{padding:.15rem 0;color:var(--muted)}
+.mcq-box .options li.correct{color:var(--accent3);font-weight:700}
+.mcq-box .answer{margin-top:.4rem;font-size:.85rem;font-weight:700;color:var(--accent3)}
+.diagram-box{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin:.8rem 0;font-family:'Source Code Pro',monospace;font-size:.8rem;line-height:1.6;white-space:pre-wrap;overflow-x:auto}
+.diagram-box .label{font-family:'Inter',sans-serif;font-weight:700;color:var(--accent);margin-bottom:.5rem;display:block;font-size:.9rem}
+.example-box{background:#e8f5e9;border-left:4px solid var(--accent3);border-radius:0 8px 8px 0;padding:.8rem 1rem;margin:.6rem 0;font-size:.9rem}
+.example-box strong{color:#1b5e20}
+.tip{background:#e3f2fd;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:.7rem 1rem;margin:.6rem 0;font-size:.88rem;color:#0d47a1}
+.flow{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;margin:.5rem 0;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:.8rem;font-weight:600}
+.flow-step{background:var(--accent);color:#fff;padding:.2rem .6rem;border-radius:20px;white-space:nowrap}
+.flow-arrow{color:var(--accent);font-size:1rem;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.85rem;margin:.6rem 0}
+th{background:var(--accent);color:#fff;padding:.5rem .7rem;text-align:left}
+td{padding:.45rem .7rem;border-bottom:1px solid var(--border);color:var(--muted)}
+tr:nth-child(even) td{background:var(--surface2)}
+pre{background:var(--code-bg);color:var(--code-text);font-family:'Source Code Pro',monospace;font-size:.8rem;line-height:1.6;border-radius:8px;padding:1rem 1.2rem;overflow-x:auto;margin:.6rem 0;white-space:pre-wrap}
+hr{border:none;border-top:2px dashed var(--border);margin:1.5rem 0}
+footer{text-align:center;padding:1.5rem;font-size:.78rem;color:#999;border-top:1px solid var(--border);margin-top:2rem}
+@media(max-width:600px){main{padding:1rem}.diagram-box{font-size:.72rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="badge">ACTPCNCL206T — Exam Revision Guide</div>
+  <h1>CLT — Units 3, 4 &amp; 5</h1>
+  <p>High-Priority Topics | Short Q&amp;A | MCQs | Diagrams &amp; Examples</p>
+  <p style="margin-top:.3rem;font-size:.8rem;opacity:.6">Teacher's Simplified Version for Quick Revision</p>
+</header>
+
+<main>
+
+<!-- ═══════════ UNIT 3 ═══════════ -->
+<div class="unit-banner u3">
+  <small>Unit III — High Exam Priority</small>
+  <h2>Divide &amp; Conquer + Greedy Method</h2>
+</div>
+
+<p class="tip"><strong>Teacher's Tip:</strong> Binary Search, Merge Sort, Quick Sort, Knapsack (Greedy), Huffman Coding, and BFS/DFS are the MOST repeated topics in exams. Focus here!</p>
+
+<!-- U3 CONTENT PLACEHOLDER -->
+
+<!-- ── UNIT 3: IMPORTANT TOPICS ── -->
+<h3 class="section-title">Topic 1: Binary Search (Divide &amp; Conquer)</h3>
+
+<div class="qa-box">
+  <div class="q">What is Binary Search?</div>
+  <div class="a">Binary Search is a divide &amp; conquer algorithm that searches a <strong>sorted array</strong> by repeatedly dividing the search interval in half. Time Complexity: <strong>O(log n)</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is the prerequisite for Binary Search?</div>
+  <div class="a">The array <strong>must be sorted</strong> (ascending or descending order) before applying Binary Search.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Write the steps of Binary Search algorithm.</div>
+  <div class="a">1) Set low=0, high=n-1. 2) Find mid = (low+high)/2. 3) If arr[mid]==key, found! 4) If key &lt; arr[mid], search left half (high=mid-1). 5) If key &gt; arr[mid], search right half (low=mid+1). 6) Repeat until found or low &gt; high.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Binary Search for key=7 in [1, 3, 5, 7, 9, 11]</span>
+Array:  [1]  [3]  [5]  [7]  [9]  [11]
+Index:   0    1    2    3    4     5
+
+Step 1: low=0, high=5, mid=2 → arr[2]=5 &lt; 7 → go RIGHT
+Step 2: low=3, high=5, mid=4 → arr[4]=9 &gt; 7 → go LEFT
+Step 3: low=3, high=3, mid=3 → arr[3]=7 = 7 → FOUND at index 3!
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of Binary Search is:</div>
+  <ul class="options">
+    <li>a) O(n)</li>
+    <li>b) O(n²)</li>
+    <li class="correct">c) O(log n) ✓</li>
+    <li>d) O(n log n)</li>
+  </ul>
+  <div class="answer">Answer: c) O(log n)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Binary Search requires the array to be:</div>
+  <ul class="options">
+    <li>a) Linked</li>
+    <li class="correct">b) Sorted ✓</li>
+    <li>c) Circular</li>
+    <li>d) Unsorted</li>
+  </ul>
+  <div class="answer">Answer: b) Sorted</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Binary Search follows which algorithm strategy?</div>
+  <ul class="options">
+    <li>a) Greedy</li>
+    <li>b) Backtracking</li>
+    <li class="correct">c) Divide &amp; Conquer ✓</li>
+    <li>d) Dynamic Programming</li>
+  </ul>
+  <div class="answer">Answer: c) Divide &amp; Conquer</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 2: Merge Sort</h3>
+
+<div class="qa-box">
+  <div class="q">What is Merge Sort?</div>
+  <div class="a">Merge Sort is a Divide &amp; Conquer algorithm that divides the array into two halves, recursively sorts both halves, and then merges them. Time: <strong>O(n log n)</strong> in ALL cases.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Write the steps of Merge Sort.</div>
+  <div class="a">1) Divide array into two halves. 2) Recursively sort left half. 3) Recursively sort right half. 4) Merge both sorted halves into one sorted array.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Merge Sort on [38, 27, 43, 3]</span>
+          [38, 27, 43, 3]          ← Original
+          /              \
+     [38, 27]         [43, 3]      ← Divide
+      /    \           /    \
+   [38]   [27]     [43]   [3]     ← Divide (single elements)
+      \    /           \    /
+     [27, 38]         [3, 43]     ← Merge (sorted)
+          \              /
+        [3, 27, 38, 43]           ← Final Merge
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Worst case time complexity of Merge Sort is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li class="correct">b) O(n log n) ✓</li>
+    <li>c) O(n)</li>
+    <li>d) O(log n)</li>
+  </ul>
+  <div class="answer">Answer: b) O(n log n)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Merge Sort is based on:</div>
+  <ul class="options">
+    <li class="correct">a) Divide and Conquer ✓</li>
+    <li>b) Greedy approach</li>
+    <li>c) Backtracking</li>
+    <li>d) Branch and Bound</li>
+  </ul>
+  <div class="answer">Answer: a) Divide and Conquer</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 3: Quick Sort</h3>
+
+<div class="qa-box">
+  <div class="q">What is Quick Sort?</div>
+  <div class="a">Quick Sort selects a <strong>pivot</strong> element, partitions the array into elements smaller than pivot (left) and greater than pivot (right), then recursively sorts both partitions.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What are the best and worst case complexities of Quick Sort?</div>
+  <div class="a"><strong>Best/Average:</strong> O(n log n) — when pivot divides array evenly. <strong>Worst:</strong> O(n²) — when pivot is always smallest/largest element (already sorted array).</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Quick Sort on [4, 2, 7, 3, 1] with pivot=4</span>
+Original: [4, 2, 7, 3, 1]   Pivot = 4
+
+Partition:
+  Left (≤4):  [2, 3, 1]
+  Pivot:      [4]
+  Right (>4): [7]
+
+Recursively sort left: [1, 2, 3]
+Result: [1, 2, 3, 4, 7]
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Worst case of Quick Sort occurs when:</div>
+  <ul class="options">
+    <li>a) Array has duplicate elements</li>
+    <li class="correct">b) Array is already sorted ✓</li>
+    <li>c) Array has odd number of elements</li>
+    <li>d) Pivot is middle element</li>
+  </ul>
+  <div class="answer">Answer: b) Array is already sorted (pivot always smallest/largest)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Average time complexity of Quick Sort is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li class="correct">b) O(n log n) ✓</li>
+    <li>c) O(n)</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: b) O(n log n)</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 4: Greedy — Fractional Knapsack</h3>
+
+<div class="qa-box">
+  <div class="q">What is the Greedy Knapsack Problem?</div>
+  <div class="a">Given items with weight and value, maximize total profit without exceeding bag capacity. Items can be taken <strong>fractionally</strong>. Strategy: Pick items by highest <strong>value/weight ratio</strong> first.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What are the steps of Greedy Knapsack?</div>
+  <div class="a">1) Calculate value/weight ratio for each item. 2) Sort items by ratio (descending). 3) Take items with highest ratio first. 4) If item doesn't fit fully, take fraction of it.</div>
+</div>
+
+<div class="example-box">
+<strong>Example:</strong> Items: val=[60,100,120], wt=[10,20,30], Capacity=50<br>
+Ratios: 60/10=6, 100/20=5, 120/30=4<br>
+Take: Item1 (10kg, ₹60) + Item2 (20kg, ₹100) + Item3 (20/30 fraction, ₹80)<br>
+<strong>Total = 60 + 100 + 80 = ₹240</strong>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">In Greedy Knapsack, items are selected based on:</div>
+  <ul class="options">
+    <li>a) Maximum weight</li>
+    <li>b) Minimum value</li>
+    <li class="correct">c) Maximum value/weight ratio ✓</li>
+    <li>d) Random selection</li>
+  </ul>
+  <div class="answer">Answer: c) Maximum value/weight ratio</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Fractional Knapsack uses which approach?</div>
+  <ul class="options">
+    <li>a) Dynamic Programming</li>
+    <li class="correct">b) Greedy Method ✓</li>
+    <li>c) Backtracking</li>
+    <li>d) Brute Force</li>
+  </ul>
+  <div class="answer">Answer: b) Greedy Method</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 5: Huffman Coding</h3>
+
+<div class="qa-box">
+  <div class="q">What is Huffman Coding?</div>
+  <div class="a">Huffman Coding is a greedy algorithm for <strong>data compression</strong>. It assigns variable-length binary codes to characters — <strong>shorter codes for frequent characters</strong>, longer codes for rare ones.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Write the steps of Huffman Coding algorithm.</div>
+  <div class="a">1) Create leaf node for each character with its frequency. 2) Build a min-heap. 3) Remove two nodes with smallest frequency. 4) Create new internal node with sum of frequencies. 5) Insert back. 6) Repeat until one node remains (root). 7) Assign 0=left, 1=right to get codes.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Huffman Tree for characters A(5), B(9), C(12), D(13), E(16), F(45)</span>
+                    (100)
+                   /     \
+                (45)F   (55)
+                        /    \
+                     (25)    (30)
+                    /    \   /    \
+                 (12)C (13)D (14)  (16)E
+                              /  \
+                           (5)A  (9)B
+
+Codes: F=0, C=100, D=101, A=1100, B=1101, E=111
+Note: Frequent char F gets shortest code (1 bit)!
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Huffman Coding assigns shorter codes to:</div>
+  <ul class="options">
+    <li>a) Rare characters</li>
+    <li class="correct">b) Frequent characters ✓</li>
+    <li>c) Alphabetically first characters</li>
+    <li>d) All characters equally</li>
+  </ul>
+  <div class="answer">Answer: b) Frequent characters</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of Huffman Coding is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li>b) O(n)</li>
+    <li class="correct">c) O(n log n) ✓</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: c) O(n log n)</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 6: BFS &amp; DFS (Graph Traversals)</h3>
+
+<div class="qa-box">
+  <div class="q">What is BFS?</div>
+  <div class="a">BFS (Breadth First Search) traverses a graph <strong>level by level</strong> using a <strong>Queue (FIFO)</strong>. It visits all neighbors before going deeper. Time: O(V+E).</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is DFS?</div>
+  <div class="a">DFS (Depth First Search) traverses a graph by going as <strong>deep as possible</strong> before backtracking. Uses <strong>Stack or Recursion</strong>. Time: O(V+E).</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: BFS vs DFS on a Graph</span>
+Graph:       A
+           / | \
+          B  C  D
+         / \     \
+        E   F     G
+
+BFS Order (Level by Level): A → B → C → D → E → F → G
+Uses: Queue [FIFO]
+
+DFS Order (Go Deep First): A → B → E → F → C → D → G
+Uses: Stack/Recursion
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">BFS uses which data structure?</div>
+  <ul class="options">
+    <li>a) Stack</li>
+    <li class="correct">b) Queue ✓</li>
+    <li>c) Array</li>
+    <li>d) Linked List</li>
+  </ul>
+  <div class="answer">Answer: b) Queue</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">DFS uses which data structure?</div>
+  <ul class="options">
+    <li class="correct">a) Stack ✓</li>
+    <li>b) Queue</li>
+    <li>c) Heap</li>
+    <li>d) Tree</li>
+  </ul>
+  <div class="answer">Answer: a) Stack</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">BFS is used to find:</div>
+  <ul class="options">
+    <li class="correct">a) Shortest path in unweighted graph ✓</li>
+    <li>b) Longest path</li>
+    <li>c) Cycle only</li>
+    <li>d) Maximum flow</li>
+  </ul>
+  <div class="answer">Answer: a) Shortest path in unweighted graph</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 7: Prim's &amp; Kruskal's Algorithm (MST)</h3>
+
+<div class="qa-box">
+  <div class="q">What is MST (Minimum Spanning Tree)?</div>
+  <div class="a">MST connects ALL vertices of a graph with minimum total edge weight, using exactly <strong>(V-1) edges</strong> and <strong>no cycles</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Difference between Prim's and Kruskal's?</div>
+  <div class="a"><strong>Prim's:</strong> Starts from a vertex, grows MST by adding nearest vertex. <strong>Kruskal's:</strong> Sorts ALL edges, picks smallest edge without forming cycle.</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">MST of a graph with V vertices has how many edges?</div>
+  <ul class="options">
+    <li>a) V</li>
+    <li class="correct">b) V-1 ✓</li>
+    <li>c) V+1</li>
+    <li>d) 2V</li>
+  </ul>
+  <div class="answer">Answer: b) V-1</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Kruskal's algorithm avoids:</div>
+  <ul class="options">
+    <li class="correct">a) Cycles ✓</li>
+    <li>b) Vertices</li>
+    <li>c) Edges</li>
+    <li>d) Weights</li>
+  </ul>
+  <div class="answer">Answer: a) Cycles</div>
+</div>
+
+<!-- ═══════════ UNIT 4 ═══════════ -->
+<div class="unit-banner u4">
+  <small>Unit IV — High Exam Priority</small>
+  <h2>Dynamic Programming</h2>
+</div>
+
+<p class="tip"><strong>Teacher's Tip:</strong> 0/1 Knapsack, Floyd-Warshall, LCS, and Matrix Chain Multiplication are MOST important. Understand DP tables and formulas!</p>
+
+<h3 class="section-title">Topic 1: Dynamic Programming Concept</h3>
+
+<div class="qa-box">
+  <div class="q">What is Dynamic Programming (DP)?</div>
+  <div class="a">DP is a technique that solves problems by breaking them into <strong>overlapping subproblems</strong>, solving each once, and <strong>storing results in a table</strong> to avoid recomputation. Two key properties: <strong>Overlapping Subproblems</strong> &amp; <strong>Optimal Substructure</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is the difference between Greedy and DP?</div>
+  <div class="a"><strong>Greedy:</strong> Makes locally optimal choice at each step (no backtracking). <strong>DP:</strong> Considers all possible solutions, stores results, guarantees globally optimal solution.</div>
+</div>
+
+<div class="flow">
+  <span class="flow-step">Problem</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Break into Subproblems</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Solve &amp; Store</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Reuse Results</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Optimal Solution</span>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Dynamic Programming is based on:</div>
+  <ul class="options">
+    <li>a) Divide and Conquer only</li>
+    <li class="correct">b) Overlapping Subproblems &amp; Optimal Substructure ✓</li>
+    <li>c) Greedy choice</li>
+    <li>d) Random selection</li>
+  </ul>
+  <div class="answer">Answer: b) Overlapping Subproblems &amp; Optimal Substructure</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 2: 0/1 Knapsack (DP)</h3>
+
+<div class="qa-box">
+  <div class="q">What is 0/1 Knapsack Problem?</div>
+  <div class="a">Given items with weight and value, maximize profit without exceeding capacity. Each item is either <strong>taken completely (1) or not taken (0)</strong> — no fractions allowed. Uses DP table.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is the formula for 0/1 Knapsack?</div>
+  <div class="a">DP[i][w] = max(DP[i-1][w], value[i] + DP[i-1][w-weight[i]]) if weight[i] ≤ w, else DP[i][w] = DP[i-1][w].</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: 0/1 Knapsack DP Table</span>
+Items: Weight=[1, 2, 3], Value=[10, 15, 40], Capacity=5
+
+DP Table:
+       W→  0   1   2   3   4   5
+Item 0:    0   0   0   0   0   0
+Item 1:    0  10  10  10  10  10
+Item 2:    0  10  15  25  25  25
+Item 3:    0  10  15  40  50  55  ← Maximum Profit = 55
+
+How to read: Take Item3(wt=3,val=40) + Item2(wt=2,val=15) = Total wt=5, val=55
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">0/1 Knapsack uses which approach?</div>
+  <ul class="options">
+    <li>a) Greedy</li>
+    <li class="correct">b) Dynamic Programming ✓</li>
+    <li>c) Divide and Conquer</li>
+    <li>d) Brute Force</li>
+  </ul>
+  <div class="answer">Answer: b) Dynamic Programming</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of 0/1 Knapsack is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li class="correct">b) O(nW) where n=items, W=capacity ✓</li>
+    <li>c) O(n log n)</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: b) O(nW)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">In 0/1 Knapsack, items can be:</div>
+  <ul class="options">
+    <li>a) Taken fractionally</li>
+    <li class="correct">b) Either fully taken or not taken ✓</li>
+    <li>c) Taken multiple times</li>
+    <li>d) Divided into parts</li>
+  </ul>
+  <div class="answer">Answer: b) Either fully taken or not taken</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 3: Floyd-Warshall Algorithm</h3>
+
+<div class="qa-box">
+  <div class="q">What is Floyd-Warshall Algorithm?</div>
+  <div class="a">It finds <strong>shortest paths between ALL pairs</strong> of vertices in a weighted graph using DP. Formula: D[i][j] = min(D[i][j], D[i][k] + D[k][j]). Time: <strong>O(n³)</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">When do we use Floyd-Warshall over Dijkstra?</div>
+  <div class="a">Floyd-Warshall finds shortest path between <strong>ALL pairs</strong> of vertices. Dijkstra finds shortest path from <strong>single source</strong> to all vertices. Floyd-Warshall also works with <strong>negative weights</strong> (no negative cycles).</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Floyd-Warshall Example</span>
+Graph (3 vertices):
+      1 →(4)→ 2
+      |        ↑
+     (3)      (1)
+      ↓        |
+      3 -------→
+
+Initial Distance Matrix:     After Floyd-Warshall:
+     1    2    3              1    2    3
+1 [  0    4    3  ]      1 [ 0    4    3  ]
+2 [  ∞    0    ∞  ]      2 [ ∞    0    ∞  ]
+3 [  ∞    1    0  ]      3 [ ∞    1    0  ]
+
+Shortest 1→2 = min(4, 1→3→2) = min(4, 3+1) = 4 (same)
+Shortest 3→2 = 1 (direct)
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Floyd-Warshall finds shortest path between:</div>
+  <ul class="options">
+    <li>a) Single source to one destination</li>
+    <li>b) Single source to all vertices</li>
+    <li class="correct">c) All pairs of vertices ✓</li>
+    <li>d) Only adjacent vertices</li>
+  </ul>
+  <div class="answer">Answer: c) All pairs of vertices</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of Floyd-Warshall is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li class="correct">b) O(n³) ✓</li>
+    <li>c) O(n log n)</li>
+    <li>d) O(V+E)</li>
+  </ul>
+  <div class="answer">Answer: b) O(n³)</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 4: Longest Common Subsequence (LCS)</h3>
+
+<div class="qa-box">
+  <div class="q">What is LCS?</div>
+  <div class="a">LCS finds the <strong>longest sequence</strong> of characters that appears in both strings in the same order (not necessarily continuous). Uses DP table. Time: <strong>O(m×n)</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is the formula for LCS?</div>
+  <div class="a">If characters match: LCS[i][j] = LCS[i-1][j-1] + 1. If not: LCS[i][j] = max(LCS[i-1][j], LCS[i][j-1]).</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: LCS of "ABCB" and "BDCB"</span>
+      ""  B  D  C  B
+  ""   0  0  0  0  0
+  A    0  0  0  0  0
+  B    0  1  1  1  1
+  C    0  1  1  2  2
+  B    0  1  1  2  3  ← LCS Length = 3
+
+LCS = "BCB"
+
+Rule: Match → diagonal+1 | No match → max(left, top)
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">LCS of "ABCD" and "ABDC" has length:</div>
+  <ul class="options">
+    <li>a) 2</li>
+    <li class="correct">b) 3 ✓ (ABD or ABC)</li>
+    <li>c) 4</li>
+    <li>d) 1</li>
+  </ul>
+  <div class="answer">Answer: b) 3</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of LCS is:</div>
+  <ul class="options">
+    <li>a) O(n)</li>
+    <li>b) O(n²)</li>
+    <li class="correct">c) O(m × n) ✓</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: c) O(m × n)</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 5: Matrix Chain Multiplication</h3>
+
+<div class="qa-box">
+  <div class="q">What is Matrix Chain Multiplication?</div>
+  <div class="a">Find the <strong>optimal parenthesization</strong> (order) to multiply a chain of matrices with minimum number of scalar multiplications. Time: <strong>O(n³)</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Why does order of multiplication matter?</div>
+  <div class="a">Different orders of multiplying matrices give same result but require DIFFERENT number of operations. We want minimum operations.</div>
+</div>
+
+<div class="example-box">
+<strong>Example:</strong> A(10×20), B(20×30), C(30×40)<br>
+• (AB)C = 10×20×30 + 10×30×40 = 6000 + 12000 = <strong>18,000 operations</strong><br>
+• A(BC) = 20×30×40 + 10×20×40 = 24000 + 8000 = <strong>32,000 operations</strong><br>
+<strong>Optimal = (AB)C = 18,000 (saves 14,000 operations!)</strong>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Matrix Chain Multiplication uses:</div>
+  <ul class="options">
+    <li>a) Greedy Method</li>
+    <li class="correct">b) Dynamic Programming ✓</li>
+    <li>c) Divide and Conquer</li>
+    <li>d) Backtracking</li>
+  </ul>
+  <div class="answer">Answer: b) Dynamic Programming</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of Matrix Chain Multiplication is:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li class="correct">b) O(n³) ✓</li>
+    <li>c) O(n log n)</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: b) O(n³)</div>
+</div>
+
+<!-- ═══════════ UNIT 5 ═══════════ -->
+<div class="unit-banner u5">
+  <small>Unit V — High Exam Priority</small>
+  <h2>Backtracking &amp; Branch and Bound</h2>
+</div>
+
+<p class="tip"><strong>Teacher's Tip:</strong> 8 Queens Problem, Graph Coloring, Backtracking vs Branch &amp; Bound comparison, and TSP (Branch &amp; Bound) are MOST asked topics!</p>
+
+<h3 class="section-title">Topic 1: Backtracking Concept</h3>
+
+<div class="qa-box">
+  <div class="q">What is Backtracking?</div>
+  <div class="a">Backtracking builds a solution step by step. If a step leads to a <strong>wrong/invalid solution</strong>, it goes back (backtracks) and tries another option. Uses <strong>DFS + Pruning</strong>.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What are the key features of Backtracking?</div>
+  <div class="a">1) Uses recursion. 2) Follows DFS approach. 3) Removes invalid solutions early (pruning). 4) Explores all possibilities systematically. 5) Used for decision/constraint problems.</div>
+</div>
+
+<div class="flow">
+  <span class="flow-step">Choose</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Explore</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Valid?</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Yes: Go Deeper</span><span class="flow-arrow">|</span>
+  <span class="flow-step">No: Backtrack!</span>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Backtracking uses which traversal strategy?</div>
+  <ul class="options">
+    <li>a) BFS</li>
+    <li class="correct">b) DFS ✓</li>
+    <li>c) Level Order</li>
+    <li>d) Random</li>
+  </ul>
+  <div class="answer">Answer: b) DFS</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 2: 8 Queens Problem</h3>
+
+<div class="qa-box">
+  <div class="q">What is the 8 Queens Problem?</div>
+  <div class="a">Place 8 queens on an 8×8 chessboard such that <strong>no two queens attack each other</strong> — no two queens in same row, column, or diagonal.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">How does Backtracking solve 8 Queens?</div>
+  <div class="a">Place queen in row 1 (any column). Move to row 2, try each column. If safe → place; if not → try next column. If no column works → backtrack to previous row and move that queen.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: 4 Queens Solution (Simplified Version of 8 Queens)</span>
+4×4 Board — One Valid Solution:
+
+    Col→  1   2   3   4
+Row 1:   [ ] [ ] [Q] [ ]
+Row 2:   [Q] [ ] [ ] [ ]
+Row 3:   [ ] [ ] [ ] [Q]
+Row 4:   [ ] [Q] [ ] [ ]
+
+Check: No two Q in same row ✓
+       No two Q in same column ✓
+       No two Q in same diagonal ✓
+
+Backtracking Process:
+Row1,Col1 → Row2,Col3 → Row3: NO SAFE PLACE → BACKTRACK!
+Row1,Col2 → Row2,Col4 → Row3,Col1 → Row4,Col3 → SOLUTION!
+</div>
+
+<pre>Algorithm:
+PlaceQueen(row):
+  if row > N:
+    print solution → return
+  for col = 1 to N:
+    if safe(row, col):
+      place queen at (row, col)
+      PlaceQueen(row + 1)    ← recurse
+      remove queen (backtrack)</pre>
+
+<div class="mcq-box">
+  <div class="mcq-q">In 8 Queens, queens cannot be in the same:</div>
+  <ul class="options">
+    <li>a) Row only</li>
+    <li>b) Column only</li>
+    <li>c) Diagonal only</li>
+    <li class="correct">d) Row, Column, or Diagonal ✓</li>
+  </ul>
+  <div class="answer">Answer: d) Row, Column, or Diagonal</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">8 Queens Problem is solved using:</div>
+  <ul class="options">
+    <li>a) Greedy</li>
+    <li>b) Dynamic Programming</li>
+    <li class="correct">c) Backtracking ✓</li>
+    <li>d) Divide and Conquer</li>
+  </ul>
+  <div class="answer">Answer: c) Backtracking</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Time complexity of N-Queens using Backtracking:</div>
+  <ul class="options">
+    <li>a) O(n²)</li>
+    <li>b) O(n log n)</li>
+    <li class="correct">c) O(N!) ✓</li>
+    <li>d) O(2ⁿ)</li>
+  </ul>
+  <div class="answer">Answer: c) O(N!)</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 3: Graph Coloring</h3>
+
+<div class="qa-box">
+  <div class="q">What is Graph Coloring Problem?</div>
+  <div class="a">Assign colors to all vertices of a graph such that <strong>no two adjacent (connected) vertices have the same color</strong>, using minimum number of colors. Solved using Backtracking.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">What is Chromatic Number?</div>
+  <div class="a">The <strong>minimum number of colors</strong> needed to color a graph properly (no adjacent vertices same color).</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Graph Coloring Example</span>
+Graph:  A --- B
+        |  ×  |
+        D --- C
+
+A connects to: B, C, D
+B connects to: A, C, D
+C connects to: A, B, D
+D connects to: A, B, C
+(Complete graph K4 — every vertex connected to every other)
+
+Coloring (needs 4 colors for K4):
+A = Red, B = Blue, C = Green, D = Yellow
+
+Simpler Example (Triangle):
+  A --- B        A = Red
+   \  /          B = Blue
+    C            C = Green
+Chromatic Number = 3
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Graph Coloring ensures no two adjacent vertices have:</div>
+  <ul class="options">
+    <li>a) Same weight</li>
+    <li class="correct">b) Same color ✓</li>
+    <li>c) Same degree</li>
+    <li>d) Same label</li>
+  </ul>
+  <div class="answer">Answer: b) Same color</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Application of Graph Coloring includes:</div>
+  <ul class="options">
+    <li>a) Sorting numbers</li>
+    <li class="correct">b) Timetable scheduling ✓</li>
+    <li>c) Matrix multiplication</li>
+    <li>d) File compression</li>
+  </ul>
+  <div class="answer">Answer: b) Timetable scheduling</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 4: Hamiltonian Cycle</h3>
+
+<div class="qa-box">
+  <div class="q">What is a Hamiltonian Cycle?</div>
+  <div class="a">A cycle in a graph that visits <strong>every vertex exactly once</strong> and returns to the starting vertex. Solved using Backtracking.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Difference between Hamiltonian and Eulerian?</div>
+  <div class="a"><strong>Hamiltonian:</strong> Visits every VERTEX once. <strong>Eulerian:</strong> Visits every EDGE once.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: Hamiltonian Cycle</span>
+Graph:
+    A ---- B
+    |      |
+    |      |
+    D ---- C
+
+Hamiltonian Cycle: A → B → C → D → A ✓
+(Visits all vertices exactly once, returns to start)
+
+Non-Hamiltonian example:
+    A ---- B
+    |
+    C ---- D
+    (No way to visit all and return to start)
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Hamiltonian Cycle visits every:</div>
+  <ul class="options">
+    <li class="correct">a) Vertex exactly once ✓</li>
+    <li>b) Edge exactly once</li>
+    <li>c) Vertex at least twice</li>
+    <li>d) Edge at least twice</li>
+  </ul>
+  <div class="answer">Answer: a) Vertex exactly once</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 5: Branch and Bound Concept</h3>
+
+<div class="qa-box">
+  <div class="q">What is Branch and Bound?</div>
+  <div class="a">An <strong>optimization technique</strong> that explores solution space systematically. It <strong>branches</strong> (divides into subproblems), calculates <strong>bounds</strong> (best possible value), and <strong>prunes</strong> (removes non-promising branches).</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">Difference between Backtracking and Branch &amp; Bound?</div>
+  <div class="a"><strong>Backtracking:</strong> Decision problems, uses feasibility function, DFS-based, finds all/any solution. <strong>Branch &amp; Bound:</strong> Optimization problems, uses bounding function, BFS/Best-First, finds BEST solution.</div>
+</div>
+
+<table>
+  <tr><th>Feature</th><th>Backtracking</th><th>Branch &amp; Bound</th></tr>
+  <tr><td>Problem Type</td><td>Decision</td><td>Optimization</td></tr>
+  <tr><td>Function Used</td><td>Feasibility</td><td>Bounding</td></tr>
+  <tr><td>Traversal</td><td>DFS</td><td>BFS / Best First</td></tr>
+  <tr><td>Goal</td><td>Find all/any solution</td><td>Find BEST solution</td></tr>
+  <tr><td>Pruning</td><td>If infeasible</td><td>If bound &lt; current best</td></tr>
+</table>
+
+<div class="mcq-box">
+  <div class="mcq-q">Branch and Bound is used for:</div>
+  <ul class="options">
+    <li>a) Sorting problems</li>
+    <li class="correct">b) Optimization problems ✓</li>
+    <li>c) Simple search</li>
+    <li>d) Graph coloring only</li>
+  </ul>
+  <div class="answer">Answer: b) Optimization problems</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Branch &amp; Bound typically uses which traversal?</div>
+  <ul class="options">
+    <li>a) DFS only</li>
+    <li class="correct">b) BFS or Best First Search ✓</li>
+    <li>c) Random</li>
+    <li>d) Inorder</li>
+  </ul>
+  <div class="answer">Answer: b) BFS or Best First Search</div>
+</div>
+
+<hr/>
+
+<h3 class="section-title">Topic 6: TSP using Branch &amp; Bound</h3>
+
+<div class="qa-box">
+  <div class="q">What is TSP (Travelling Salesman Problem)?</div>
+  <div class="a">Find the <strong>shortest route</strong> that visits every city exactly once and returns to the starting city. It's an <strong>NP-Hard</strong> problem — no efficient solution for large inputs.</div>
+</div>
+
+<div class="qa-box">
+  <div class="q">How does Branch &amp; Bound solve TSP?</div>
+  <div class="a">1) Generate possible paths as a tree. 2) Compute lower bound (minimum possible cost). 3) If estimated cost > current best → prune that branch. 4) Continue until optimal path found.</div>
+</div>
+
+<div class="diagram-box"><span class="label">Diagram: TSP Example with 4 Cities</span>
+Cities: A, B, C, D
+Distance Matrix:
+      A    B    C    D
+A  [  0   10   15   20 ]
+B  [ 10    0   35   25 ]
+C  [ 15   35    0   30 ]
+D  [ 20   25   30    0 ]
+
+Possible tours:
+A→B→C→D→A = 10+35+30+20 = 95
+A→B→D→C→A = 10+25+30+15 = 80 ← Optimal!
+A→C→B→D→A = 15+35+25+20 = 95
+A→C→D→B→A = 15+30+25+10 = 80 ← Optimal!
+
+B&amp;B prunes branches where lower bound > 80
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">TSP is classified as:</div>
+  <ul class="options">
+    <li>a) O(n) problem</li>
+    <li>b) O(n²) problem</li>
+    <li class="correct">c) NP-Hard problem ✓</li>
+    <li>d) O(log n) problem</li>
+  </ul>
+  <div class="answer">Answer: c) NP-Hard problem</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">For n cities, number of possible tours in TSP is:</div>
+  <ul class="options">
+    <li>a) n²</li>
+    <li>b) 2ⁿ</li>
+    <li class="correct">c) (n-1)! ✓</li>
+    <li>d) n log n</li>
+  </ul>
+  <div class="answer">Answer: c) (n-1)!</div>
+</div>
+
+<hr/>
+
+<!-- ═══════════ QUICK REVISION SUMMARY ═══════════ -->
+<h3 class="section-title">Quick Revision: All Units Summary Table</h3>
+
+<table>
+  <tr><th>Unit</th><th>Topic</th><th>Method</th><th>Time Complexity</th></tr>
+  <tr><td>3</td><td>Binary Search</td><td>Divide &amp; Conquer</td><td>O(log n)</td></tr>
+  <tr><td>3</td><td>Merge Sort</td><td>Divide &amp; Conquer</td><td>O(n log n)</td></tr>
+  <tr><td>3</td><td>Quick Sort</td><td>Divide &amp; Conquer</td><td>O(n log n) avg</td></tr>
+  <tr><td>3</td><td>Fractional Knapsack</td><td>Greedy</td><td>O(n log n)</td></tr>
+  <tr><td>3</td><td>Huffman Coding</td><td>Greedy</td><td>O(n log n)</td></tr>
+  <tr><td>3</td><td>BFS</td><td>Graph Traversal</td><td>O(V+E)</td></tr>
+  <tr><td>3</td><td>DFS</td><td>Graph Traversal</td><td>O(V+E)</td></tr>
+  <tr><td>3</td><td>Prim's/Kruskal's</td><td>Greedy (MST)</td><td>O(E log V)</td></tr>
+  <tr><td>4</td><td>0/1 Knapsack</td><td>Dynamic Programming</td><td>O(nW)</td></tr>
+  <tr><td>4</td><td>Floyd-Warshall</td><td>Dynamic Programming</td><td>O(n³)</td></tr>
+  <tr><td>4</td><td>LCS</td><td>Dynamic Programming</td><td>O(m×n)</td></tr>
+  <tr><td>4</td><td>Matrix Chain</td><td>Dynamic Programming</td><td>O(n³)</td></tr>
+  <tr><td>5</td><td>8 Queens</td><td>Backtracking</td><td>O(N!)</td></tr>
+  <tr><td>5</td><td>Graph Coloring</td><td>Backtracking</td><td>O(mⁿ)</td></tr>
+  <tr><td>5</td><td>Hamiltonian Cycle</td><td>Backtracking</td><td>O(N!)</td></tr>
+  <tr><td>5</td><td>TSP</td><td>Branch &amp; Bound</td><td>O(N!)</td></tr>
+</table>
+
+<hr/>
+
+<h3 class="section-title">Bonus MCQs — Mixed (All 3 Units)</h3>
+
+<div class="mcq-box">
+  <div class="mcq-q">Which problem CANNOT be solved by Greedy method optimally?</div>
+  <ul class="options">
+    <li>a) Fractional Knapsack</li>
+    <li class="correct">b) 0/1 Knapsack ✓</li>
+    <li>c) Activity Selection</li>
+    <li>d) Huffman Coding</li>
+  </ul>
+  <div class="answer">Answer: b) 0/1 Knapsack (requires DP)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Which is NOT a property of Dynamic Programming?</div>
+  <ul class="options">
+    <li>a) Overlapping Subproblems</li>
+    <li>b) Optimal Substructure</li>
+    <li class="correct">c) Greedy Choice Property ✓</li>
+    <li>d) Memoization</li>
+  </ul>
+  <div class="answer">Answer: c) Greedy Choice Property (that belongs to Greedy method)</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">"Pruning" in Backtracking means:</div>
+  <ul class="options">
+    <li>a) Adding more solutions</li>
+    <li class="correct">b) Removing invalid/unnecessary branches early ✓</li>
+    <li>c) Sorting the array</li>
+    <li>d) Dividing the problem</li>
+  </ul>
+  <div class="answer">Answer: b) Removing invalid/unnecessary branches early</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Which algorithm uses "Bounding Function"?</div>
+  <ul class="options">
+    <li>a) Merge Sort</li>
+    <li>b) Backtracking</li>
+    <li class="correct">c) Branch and Bound ✓</li>
+    <li>d) Greedy</li>
+  </ul>
+  <div class="answer">Answer: c) Branch and Bound</div>
+</div>
+
+<div class="mcq-box">
+  <div class="mcq-q">Merge Sort is stable. Quick Sort is:</div>
+  <ul class="options">
+    <li>a) Always stable</li>
+    <li class="correct">b) Not stable (in general) ✓</li>
+    <li>c) Always unstable</li>
+    <li>d) Neither stable nor unstable</li>
+  </ul>
+  <div class="answer">Answer: b) Not stable (in general)</div>
+</div>
+
+</main>
+
+<footer>CLT Exam Revision — Units 3, 4 &amp; 5 | Subject Code: ACTPCNCL206T | Prepared for Exam Success</footer>
+</body>
+</html>
