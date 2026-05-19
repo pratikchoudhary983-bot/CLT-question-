@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CLT Notes – ACTPCNCL206T</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Source+Code+Pro:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --accent: #2c5f8a;
+    --accent2: #c0392b;
+    --accent3: #27ae60;
+    --accent4: #8e44ad;
+    --text: #1a1a2e;
+    --muted: #555566;
+    --border: #d5d0c8;
+    --code-bg: #1e1e2e;
+    --code-text: #cdd6f4;
+    --unit-colors: #2c5f8a, #c0392b, #27ae60, #8e44ad, #e67e22;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #2c5f8a 100%);
+    color: #fff;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.03) 40px, rgba(255,255,255,.03) 41px);
+  }
+  header .subject-code {
+    display: inline-block;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    padding: .3rem 1rem;
+    border-radius: 20px;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  header h1 {
+    font-family: 'Merriweather', serif;
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.25;
+    position: relative;
+  }
+  header p {
+    margin-top: .6rem;
+    color: rgba(255,255,255,.65);
+    font-size: .9rem;
+    position: relative;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    max-width: 860px;
+    margin: 2rem auto;
+  }
+  .toc h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin-bottom: .8rem; }
+  .toc ol { padding-left: 1.4rem; }
+  .toc li { margin: .3rem 0; }
+  .toc a { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .toc a:hover { text-decoration: underline; }
+
+  /* ── LAYOUT ── */
+  main { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+  /* ── UNIT BANNER ── */
+  .unit-banner {
+    border-radius: 12px;
+    padding: 1.4rem 1.8rem;
+    color: #fff;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .unit-banner.u1 { background: linear-gradient(135deg, #2c5f8a, #1a3a5c); }
+  .unit-banner.u2 { background: linear-gradient(135deg, #c0392b, #7b241c); }
+  .unit-banner.u3 { background: linear-gradient(135deg, #27ae60, #1a6b3c); }
+  .unit-banner.u4 { background: linear-gradient(135deg, #8e44ad, #5b2c6f); }
+  .unit-banner.u5 { background: linear-gradient(135deg, #e67e22, #9e5914); }
+  .unit-banner small { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .8; display: block; margin-bottom: .25rem; }
+  .unit-banner h2 { font-family: 'Merriweather', serif; font-size: 1.5rem; line-height: 1.3; }
+  .unit-banner p { margin-top: .5rem; font-size: .85rem; opacity: .85; }
+
+  /* ── SECTION HEADING ── */
+  h3 {
+    font-family: 'Merriweather', serif;
+    font-size: 1.15rem;
+    color: var(--accent);
+    margin: 2rem 0 .6rem;
+    padding-bottom: .35rem;
+    border-bottom: 2px solid var(--border);
+  }
+  h4 {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 1.2rem 0 .4rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  /* ── PROSE ── */
+  p { margin: .6rem 0; color: var(--muted); }
+  strong { color: var(--text); }
+
+  /* ── DEFINITION BOX ── */
+  .def-box {
+    background: var(--surface2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: .9rem 1.2rem;
+    margin: 1rem 0;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  /* ── LISTS ── */
+  ul, ol { padding-left: 1.5rem; margin: .5rem 0; }
+  li { margin: .25rem 0; color: var(--muted); }
+  li strong { color: var(--text); }
+
+  /* ── CODE / PSEUDOCODE ── */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    font-family: 'Source Code Pro', monospace;
+    font-size: .82rem;
+    line-height: 1.6;
+    border-radius: 8px;
+    padding: 1.1rem 1.4rem;
+    overflow-x: auto;
+    margin: .8rem 0;
+    white-space: pre-wrap;
+  }
+  code {
+    font-family: 'Source Code Pro', monospace;
+    background: rgba(44, 95, 138, .1);
+    padding: .1em .35em;
+    border-radius: 4px;
+    font-size: .88em;
+    color: var(--accent);
+  }
+
+  /* ── TABLES ── */
+  .table-wrap { overflow-x: auto; margin: 1rem 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .88rem;
+  }
+  th {
+    background: var(--accent);
+    color: #fff;
+    padding: .6rem .9rem;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  td { padding: .55rem .9rem; border-bottom: 1px solid var(--border); color: var(--muted); }
+  tr:nth-child(even) td { background: var(--surface2); }
+  tr:hover td { background: #e8eef5; }
+
+  /* ── FLOW DIAGRAM ── */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    align-items: center;
+    margin: .7rem 0;
+    padding: .8rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  .flow-step {
+    background: var(--accent);
+    color: #fff;
+    padding: .3rem .75rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .flow-arrow { color: var(--accent); font-size: 1.1rem; font-weight: 700; }
+
+  /* ── COMPLEXITY BADGE ── */
+  .complexity {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 20px;
+    padding: .25rem .8rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #856404;
+    margin: .3rem 0;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-radius: 8px;
+    padding: .8rem 1.1rem;
+    margin: .8rem 0;
+    font-size: .9rem;
+    border-left: 4px solid;
+  }
+  .callout.tip { background: #e8f5e9; border-color: var(--accent3); color: #1b5e20; }
+  .callout.warn { background: #fff8e1; border-color: #f9a825; color: #4e3a00; }
+  .callout.info { background: #e3f2fd; border-color: var(--accent); color: #0d47a1; }
+
+  /* ── COMPARISON GRID ── */
+  .cmp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .cmp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .cmp-card h5 {
+    font-size: .85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: .6rem;
+    color: var(--accent);
+  }
+  @media (max-width: 540px) { .cmp-grid { grid-template-columns: 1fr; } }
+
+  /* ── TOPIC PILL ── */
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .8rem 0 1.2rem;
+  }
+  .topic-pill {
+    background: rgba(44,95,138,.1);
+    color: var(--accent);
+    border: 1px solid rgba(44,95,138,.2);
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    font-size: .78rem;
+    font-weight: 600;
+  }
+
+  /* ── SEPARATOR ── */
+  hr { border: none; border-top: 2px dashed var(--border); margin: 2rem 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="subject-code">Subject Code: ACTPCNCL206T</div>
+  <h1>Computational &amp; Logical Thinking (CLT)</h1>
+  <p>Complete Notes — Units I to V</p>
+</header>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#unit1">Unit I — Introduction &amp; Fundamental Algorithms</a></li>
+    <li><a href="#unit2">Unit II — Factoring Methods &amp; Algorithm Analysis</a></li>
+    <li><a href="#unit3">Unit III — Divide &amp; Conquer, Greedy Method</a></li>
+    <li><a href="#unit4">Unit IV — Dynamic Programming</a></li>
+    <li><a href="#unit5">Unit V — Backtracking &amp; Branch and Bound</a></li>
+  </ol>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════
+     UNIT I
+══════════════════════════════════════ -->
+<div class="unit-banner u1" id="unit1">
+  <small>Unit I</small>
+  <h2>Introduction &amp; Fundamental Algorithms</h2>
+  <p>Computational Thinking, Logical Thinking, Problem Solving, Pseudocode, Flowchart, and basic algorithms.</p>
+</div>
+
+<div class="topics">
+  <span class="topic-pill">Problem Solving</span><span class="topic-pill">Top-Down Design</span><span class="topic-pill">Bottom-Up Design</span><span class="topic-pill">Pseudocode</span><span class="topic-pill">Flowchart</span><span class="topic-pill">Swapping</span><span class="topic-pill">Counting</span><span class="topic-pill">Summation</span><span class="topic-pill">Factorial</span><span class="topic-pill">Fibonacci</span><span class="topic-pill">Base Conversion</span>
+</div>
+
+<h3>Computational Thinking (CT)</h3>
+<div class="def-box">
+  <strong>Definition:</strong> Computational Thinking is a structured method of breaking down problems and designing efficient solutions using <em>decomposition, abstraction, pattern recognition, and algorithms</em>.
+</div>
+
+<h4>Core Components</h4>
+<ul>
+  <li><strong>Decomposition</strong> – Breaking problems into smaller parts</li>
+  <li><strong>Pattern Recognition</strong> – Identifying similarities</li>
+  <li><strong>Abstraction</strong> – Focusing on important details</li>
+  <li><strong>Algorithmic Thinking</strong> – Creating step-by-step solutions</li>
+</ul>
+
+<div class="flow">
+  <span class="flow-step">Problem</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Decomposition</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Pattern Recognition</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Abstraction</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Algorithm</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Solution</span>
+</div>
+
+<h3>Logical Thinking</h3>
+<div class="def-box">
+  <strong>Definition:</strong> Logical Thinking is the process of using valid rules and structured reasoning to solve problems and reach accurate conclusions.
+</div>
+<h4>Key Features</h4>
+<ul>
+  <li>Uses deductive and inductive reasoning</li>
+  <li>Works with conditions and rules</li>
+  <li>Uses logical operators (AND, OR, NOT)</li>
+  <li>Helps in decision making</li>
+</ul>
+<p><strong>Example:</strong> If marks ≥ 40 → Pass; Else → Fail</p>
+
+<h4>Deductive vs Inductive in CLT</h4>
+<div class="cmp-grid">
+  <div class="cmp-card">
+    <h5>Deductive (General → Specific)</h5>
+    <ul>
+      <li>Rule: If input &gt; 0 → print Positive</li>
+      <li>Input = 5 → Output = Positive</li>
+    </ul>
+  </div>
+  <div class="cmp-card">
+    <h5>Inductive (Specific → General)</h5>
+    <ul>
+      <li>Observe output patterns</li>
+      <li>Identify rule from examples</li>
+      <li>Form general algorithm</li>
+    </ul>
+  </div>
+</div>
+
+<h4>Comparison: Logical Thinking vs Computational Thinking</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Logical Thinking</th><th>Computational Thinking</th></tr>
+  <tr><td>Focuses on reasoning and decisions</td><td>Focuses on structured problem solving</td></tr>
+  <tr><td>Based on logic and rules</td><td>Based on computer science concepts</td></tr>
+  <tr><td>Uses conditions and conclusions</td><td>Uses algorithms and abstraction</td></tr>
+  <tr><td>Helps in making correct decisions</td><td>Helps in designing efficient solutions</td></tr>
+  <tr><td>Can exist without computers</td><td>Often linked with computing</td></tr>
+  <tr><td>Example: IF–ELSE decision</td><td>Example: Algorithm design</td></tr>
+</table>
+</div>
+
+<hr/>
+
+<h3>Topic 1: Problem-Solving Aspect in CLT</h3>
+<div class="def-box">
+  The problem-solving aspect refers to a systematic approach of understanding a problem, analyzing it using logic, and designing a step-by-step solution that is correct, efficient, and implementable.
+</div>
+
+<h4>5 Steps of Computational Thinking in Problem Solving</h4>
+<ol>
+  <li><strong>Problem Understanding</strong> – Identify inputs, outputs, constraints</li>
+  <li><strong>Decomposition</strong> – Break complex problems into sub-problems</li>
+  <li><strong>Pattern Recognition</strong> – Find similarities/repeated structures</li>
+  <li><strong>Abstraction</strong> – Focus on important details, ignore irrelevant info</li>
+  <li><strong>Algorithmic Thinking</strong> – Design step-by-step procedure</li>
+</ol>
+
+<pre>START
+INPUT data
+PROCESS logically
+OUTPUT result
+STOP</pre>
+
+<hr/>
+
+<h3>Topic 2: Top-Down &amp; Bottom-Up Design</h3>
+
+<h4>Top-Down Design</h4>
+<div class="def-box">A large, complex problem is broken down into smaller sub-problems until each part is easily solvable.</div>
+<p>Directly applies <strong>decomposition</strong> — a key pillar of Computational Thinking.</p>
+
+<h4>Steps</h4>
+<ol>
+  <li>Understand the overall problem</li>
+  <li>Divide into major modules</li>
+  <li>Further divide into sub-modules</li>
+  <li>Continue until each part is easily solvable</li>
+  <li>Integrate all sub-solutions</li>
+</ol>
+
+<p><strong>Example – Online Examination System:</strong></p>
+<ul>
+  <li>User Authentication → Login, Logout, Password Validation</li>
+  <li>Question Management</li>
+  <li>Exam Conduct → Timer, Question Display, Answer Submission</li>
+  <li>Result Generation</li>
+</ul>
+
+<div class="cmp-grid">
+  <div class="cmp-card">
+    <h5>Advantages</h5>
+    <ul><li>Easy to understand and manage</li><li>Reduces complexity</li><li>Suitable for large problems</li></ul>
+  </div>
+  <div class="cmp-card">
+    <h5>Disadvantages</h5>
+    <ul><li>Low-level details handled later</li><li>Less focus on reusable components initially</li></ul>
+  </div>
+</div>
+
+<h4>Bottom-Up Design</h4>
+<div class="def-box">Small, simple components are designed first and then combined to form larger modules and finally the complete system. <em>From specific to general.</em></div>
+
+<div class="cmp-grid">
+  <div class="cmp-card">
+    <h5>Advantages</h5>
+    <ul><li>Encourages reusability</li><li>Easy testing of individual components</li><li>Useful for OOP</li></ul>
+  </div>
+  <div class="cmp-card">
+    <h5>Disadvantages</h5>
+    <ul><li>Hard to visualize full system initially</li><li>Integration can be complex</li></ul>
+  </div>
+</div>
+
+<hr/>
+
+<h3>Topic 3: Algorithm Implementation</h3>
+<div class="def-box">Implementation of an algorithm refers to the process of converting a logical, step-by-step solution into a working form that can be executed by a computer.</div>
+
+<h4>Steps Involved</h4>
+<ol>
+  <li>Problem Understanding (inputs, outputs, constraints)</li>
+  <li>Logical Analysis (conditions, rules, decision points)</li>
+  <li>Algorithm Design (ordered steps)</li>
+  <li>Representation (flowchart / pseudocode)</li>
+  <li>Implementation in a programming language</li>
+  <li>Testing and Debugging</li>
+  <li>Optimization (time &amp; space efficiency)</li>
+</ol>
+
+<h4>Control Structures</h4>
+<ul>
+  <li><strong>Sequence</strong> – Steps executed one after another</li>
+  <li><strong>Selection</strong> – Decision making using IF-ELSE</li>
+  <li><strong>Iteration</strong> – Repetition using loops (FOR, WHILE)</li>
+</ul>
+
+<hr/>
+
+<h3>Topic 4: Pseudocode &amp; Flowchart</h3>
+
+<h4>Pseudocode</h4>
+<div class="def-box">An informal, English-like representation of an algorithm that describes logic without using any programming language syntax.</div>
+<ul>
+  <li>Simple, language-independent, focuses on logic</li>
+  <li>Easy to convert into any programming language</li>
+</ul>
+
+<p><strong>Example – Find largest of two numbers:</strong></p>
+<pre>START
+READ A, B
+IF A > B THEN
+    PRINT A
+ELSE
+    PRINT B
+END IF
+STOP</pre>
+
+<div class="cmp-grid">
+  <div class="cmp-card"><h5>Advantages</h5><ul><li>Easy to learn</li><li>Reduces coding errors</li><li>Language independent</li></ul></div>
+  <div class="cmp-card"><h5>Limitations</h5><ul><li>No standard format</li><li>Cannot be executed directly</li><li>Large problems may be lengthy</li></ul></div>
+</div>
+
+<h4>Flowchart</h4>
+<div class="def-box">A graphical representation of an algorithm using standard symbols to show the sequence of steps and decision flow.</div>
+<div class="flow">
+  <span class="flow-step">Start</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Input</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Process</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Decision</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Output</span><span class="flow-arrow">→</span>
+  <span class="flow-step">End</span>
+</div>
+
+<div class="cmp-grid">
+  <div class="cmp-card"><h5>Advantages</h5><ul><li>Easy to understand visually</li><li>Helps in debugging</li><li>Useful for documentation</li></ul></div>
+  <div class="cmp-card"><h5>Limitations</h5><ul><li>Time-consuming to draw</li><li>Difficult to modify</li><li>Not suitable for very large problems</li></ul></div>
+</div>
+
+<hr/>
+
+<h3>Topic 5–9: Fundamental Algorithms</h3>
+
+<h4>5.1 Exchange Values of Two Variables</h4>
+<p><strong>Method 1: Using Temporary Variable</strong></p>
+<pre>START
+INPUT A, B
+temp ← A
+A ← B
+B ← temp
+PRINT A, B
+STOP</pre>
+<p><strong>Method 2: Without Temporary Variable</strong></p>
+<pre>A ← A + B
+B ← A - B
+A ← A - B</pre>
+
+<h4>5.2 Counting</h4>
+<pre>START
+count ← 1
+WHILE count ≤ 5 DO
+    PRINT count
+    count ← count + 1
+END WHILE
+STOP</pre>
+
+<h4>5.3 Summation of a Set of Numbers</h4>
+<pre>START
+INPUT n
+sum ← 0
+FOR i ← 1 TO n DO
+    sum ← sum + i
+END FOR
+PRINT sum
+STOP</pre>
+
+<h4>5.4 Factorial Computation</h4>
+<p>n! = n × (n-1) × … × 1 &nbsp;&nbsp; Example: 5! = 120</p>
+<pre>START
+INPUT n
+fact ← 1
+FOR i ← 1 TO n DO
+    fact ← fact × i
+END FOR
+PRINT fact
+STOP</pre>
+
+<h4>5.5 Sine Function (Taylor Series)</h4>
+<p>sin(x) = x − x³/3! + x⁵/5! − x⁷/7! + …</p>
+<pre>START
+INPUT x, n
+sum ← 0
+FOR i ← 0 TO n-1 DO
+    term ← ((-1)^i * x^(2*i+1)) / factorial(2*i+1)
+    sum ← sum + term
+END FOR
+PRINT sum
+STOP</pre>
+
+<h4>5.6 Fibonacci Sequence</h4>
+<p>F(n) = F(n-1) + F(n-2) &nbsp;&nbsp; Sequence: 0, 1, 1, 2, 3, 5, 8, 13…</p>
+<pre>START
+INPUT n
+first ← 0
+second ← 1
+PRINT first, second
+FOR i ← 3 TO n DO
+    next ← first + second
+    PRINT next
+    first ← second
+    second ← next
+END FOR
+STOP</pre>
+
+<h4>5.7 Reversing Digits of an Integer</h4>
+<pre>START
+INPUT number
+reverse ← 0
+WHILE number > 0 DO
+    digit ← number MOD 10
+    reverse ← reverse * 10 + digit
+    number ← number DIV 10
+END WHILE
+PRINT reverse
+STOP</pre>
+
+<h4>5.8 Base Conversion (Decimal → Binary)</h4>
+<p>Example: 13 → 1101</p>
+<pre>START
+INPUT number
+WHILE number > 0 DO
+    remainder ← number MOD 2
+    STORE remainder
+    number ← number DIV 2
+END WHILE
+PRINT remainders in reverse order
+STOP</pre>
+
+<h4>5.9 Character to Number Conversion</h4>
+<p>Characters stored using ASCII values. '0'=48, '9'=57. To convert '5' → number = char - '0'</p>
+<pre>START
+INPUT ch
+number ← ch - '0'
+PRINT number
+STOP</pre>
+
+<h4>Summary Table</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Concept</th><th>CLT Skill Developed</th></tr>
+  <tr><td>Swapping</td><td>Logical thinking</td></tr>
+  <tr><td>Counting</td><td>Iteration</td></tr>
+  <tr><td>Summation</td><td>Accumulation</td></tr>
+  <tr><td>Factorial</td><td>Loop logic</td></tr>
+  <tr><td>Sine</td><td>Mathematical modelling</td></tr>
+  <tr><td>Fibonacci</td><td>Recursion / Iteration</td></tr>
+  <tr><td>Reverse</td><td>Number manipulation</td></tr>
+  <tr><td>Base Conversion</td><td>Modular arithmetic</td></tr>
+  <tr><td>Character Conversion</td><td>Encoding logic</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     UNIT II
+══════════════════════════════════════ -->
+<div class="unit-banner u2" id="unit2">
+  <small>Unit II</small>
+  <h2>Factoring Methods &amp; Algorithm Analysis</h2>
+  <p>Square root, GCD, Primes, Random Numbers, Recursion, Asymptotic Notation, Time Complexity.</p>
+</div>
+
+<h3>1. Finding the Square Root</h3>
+<div class="def-box">The square root of N is X such that N = X².</div>
+<pre>START
+INPUT N
+Sqrt = N ** 0.5
+PRINT Sqrt
+STOP</pre>
+<p><strong>Python:</strong> <code>print(N ** 0.5)</code></p>
+
+<h3>2. Smallest Divisor of an Integer</h3>
+<div class="def-box">The smallest number (other than 1) that divides N exactly.</div>
+<pre>BEGIN
+  INPUT N
+  i ← 2
+  WHILE i &lt; N DO
+      IF N MOD i = 0 THEN
+          PRINT "Smallest divisor = ", i
+          STOP
+      ENDIF
+      i ← i + 1
+  ENDWHILE
+  PRINT "Smallest divisor = ", N
+END</pre>
+
+<h3>3. Greatest Common Divisor (GCD)</h3>
+<div class="def-box">Largest number that divides both numbers. Example: GCD(12, 18) = 6</div>
+<pre>BEGIN
+  INPUT a, b
+  WHILE b ≠ 0 DO
+      r ← a MOD b
+      a ← b
+      b ← r
+  ENDWHILE
+  PRINT "GCD = ", a
+END</pre>
+
+<h3>4. Generating Prime Numbers</h3>
+<div class="def-box">A prime number has exactly 2 divisors: 1 and itself. Examples: 2, 3, 5, 7, 11…</div>
+<pre>START
+INPUT N
+COUNT ← 0
+FOR i = 1 to N
+    IF N % i == 0
+        COUNT ← COUNT + 1
+IF COUNT == 2
+    PRINT "Prime"
+ELSE
+    PRINT "Not Prime"
+END</pre>
+
+<h3>5. Computing Prime Factors</h3>
+<p>Example: 28 = 2 × 2 × 7</p>
+<pre>BEGIN
+  INPUT N
+  WHILE N MOD 2 = 0 DO
+      PRINT 2
+      N ← N / 2
+  ENDWHILE
+  FOR i ← 3 TO √N STEP 2 DO
+      WHILE N MOD i = 0 DO
+          PRINT i
+          N ← N / i
+      ENDWHILE
+  ENDFOR
+  IF N > 2 THEN PRINT N
+END</pre>
+
+<h3>6. Pseudo-Random Numbers</h3>
+<div class="def-box">Numbers generated by formula that appear random. Uses the <strong>Linear Congruential Method</strong>: X<sub>n+1</sub> = (aX<sub>n</sub> + c) mod m</div>
+<p><strong>Python:</strong> <code>import random; num = random.random()</code></p>
+
+<h3>7. Raising a Number to a Large Power</h3>
+<p>Uses <strong>Fast Exponentiation</strong>.</p>
+<pre>START
+INPUT base, exp
+RESULT ← 1
+WHILE exp > 0
+    IF exp % 2 == 1
+        RESULT ← RESULT * base
+    base ← base * base
+    exp ← exp // 2
+PRINT RESULT
+END</pre>
+
+<h3>8. Computing nth Fibonacci Number (Iterative)</h3>
+<pre>START
+INPUT n
+A ← 0
+B ← 1
+FOR i = 2 to n
+    C ← A + B
+    A ← B
+    B ← C
+PRINT B
+END</pre>
+
+<hr/>
+
+<h3>Recursive Algorithm Analysis</h3>
+<div class="def-box">Analyzing a recursive function involves defining a recurrence relation describing its time complexity, then solving it to find asymptotic efficiency.</div>
+
+<h4>Example: Factorial</h4>
+<pre>factorial(5) = 5 * factorial(4)
+factorial(4) = 4 * factorial(3)
+factorial(3) = 3 * factorial(2)
+factorial(2) = 2 * factorial(1)
+factorial(1) = 1   ← Base case
+Result: 120</pre>
+<p>Recurrence: T(n) = T(n-1) + 1 → <span class="complexity">O(n)</span></p>
+
+<h4>Recursion Tree</h4>
+<pre>T(4)
+|
+T(3)
+|
+T(2)
+|
+T(1)
+Total nodes = n → O(n)</pre>
+
+<h4>Divide &amp; Conquer Example</h4>
+<pre>T(n) = 2T(n/2) + n
+Levels = log n, Work per level = n
+Total = O(n log n)</pre>
+
+<hr/>
+
+<h3>Asymptotic Notation</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Notation</th><th>Name</th><th>Meaning</th></tr>
+  <tr><td><strong>O</strong></td><td>Big-O</td><td>Upper bound (worst case)</td></tr>
+  <tr><td><strong>Ω</strong></td><td>Omega</td><td>Lower bound (best case)</td></tr>
+  <tr><td><strong>Θ</strong></td><td>Theta</td><td>Tight bound (average case)</td></tr>
+</table>
+</div>
+<h4>Properties</h4>
+<ul>
+  <li>Ignore constants: O(5n) → O(n)</li>
+  <li>Ignore lower-order terms: O(n² + n) → O(n²)</li>
+  <li>Dominant term matters (highest power)</li>
+  <li>Transitive: if f = O(g) and g = O(h), then f = O(h)</li>
+</ul>
+
+<h3>Growth of Functions (Order)</h3>
+<div class="callout info">
+  O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(2ⁿ) &lt; O(n!)
+</div>
+
+<h3>Time Complexity Types</h3>
+<ul>
+  <li><strong>Best Case</strong> – Minimum time</li>
+  <li><strong>Worst Case</strong> – Maximum time</li>
+  <li><strong>Average Case</strong> – Expected time</li>
+</ul>
+<div class="table-wrap">
+<table>
+  <tr><th>Structure</th><th>Complexity</th></tr>
+  <tr><td>Single Loop (1 to n)</td><td>O(n)</td></tr>
+  <tr><td>Nested Loop (n × n)</td><td>O(n²)</td></tr>
+  <tr><td>Binary Search (halving)</td><td>O(log n)</td></tr>
+</table>
+</div>
+
+<h3>Recurrence Relations</h3>
+<div class="table-wrap">
+<table>
+  <tr><th>Type</th><th>Relation</th><th>Complexity</th></tr>
+  <tr><td>Linear Recursion</td><td>T(n) = T(n-1) + c</td><td>O(n)</td></tr>
+  <tr><td>Divide &amp; Conquer</td><td>T(n) = 2T(n/2) + n</td><td>O(n log n)</td></tr>
+  <tr><td>Binary Recursion</td><td>T(n) = 2T(n-1)</td><td>O(2ⁿ)</td></tr>
+</table>
+</div>
+<p>Methods to Solve: Substitution, Recursion Tree, Master Theorem</p>
+
+
+<!-- ══════════════════════════════════════
+     UNIT III
+══════════════════════════════════════ -->
+<div class="unit-banner u3" id="unit3">
+  <small>Unit III</small>
+  <h2>Divide &amp; Conquer, Greedy Method</h2>
+  <p>Bubble Sort, Linear Search, Binary Search, Merge Sort, Quick Sort, Knapsack, Huffman Coding, BFS, DFS, MST, TSP.</p>
+</div>
+
+<h3>1. Brute Force — Bubble Sort</h3>
+<div class="def-box">Repeatedly compares adjacent elements and swaps them if in the wrong order.</div>
+<p><strong>Example:</strong> [5,2,4,1] → [2,4,1,5] → [2,1,4,5] → [1,2,4,5]</p>
+<div class="complexity">Worst: O(n²)</div>
+<pre>Bubble Sort(Array a[ ])
+1. begin
+2. for i = 1 to n − 1
+3.   for j = 1 to n − i
+4.     if (a[j] > a[j+1]) then
+5.       Swap(a[j], a[j+1])
+End</pre>
+
+<h3>2. Brute Force — Linear Search</h3>
+<div class="def-box">Search an element by checking each item one by one.</div>
+<div class="complexity">Best: O(1) &nbsp;&nbsp; Worst: O(n)</div>
+<pre>procedure linear_search(list, value)
+  for each item in the list
+    if match item == value
+      return the item's location
+    end if
+  end for
+end procedure</pre>
+
+<h3>3. Divide &amp; Conquer — Binary Search</h3>
+<div class="def-box">Searches an element in a sorted array by dividing it into halves.</div>
+<p><strong>Example:</strong> Find 7 in [1,3,5,7,9]: Middle=5 → go right → Middle=7 → Found</p>
+<div class="complexity">O(log n)</div>
+<pre>Procedure binary_search
+  A ← sorted array
+  Set lowerBound = 1
+  Set upperBound = n
+  while x not found
+    set midPoint = lowerBound + (upperBound - lowerBound) / 2
+    if A[midPoint] < x
+      set lowerBound = midPoint + 1
+    if A[midPoint] > x
+      set upperBound = midPoint - 1
+    if A[midPoint] = x
+      EXIT: x found at midPoint
+  end while
+end procedure</pre>
+
+<h3>4. Merge Sort</h3>
+<div class="def-box">Divides array into halves, sorts them recursively, then merges.</div>
+<div class="complexity">O(n log n)</div>
+<pre>Step 1: If only one element, return (already sorted).
+Step 2: Divide the list recursively into two halves.
+Step 3: Merge the smaller lists into a sorted list.</pre>
+
+<h3>5. Quick Sort</h3>
+<div class="def-box">Select a pivot element and partition the array around it.</div>
+<div class="complexity">Best: O(n log n) &nbsp;&nbsp; Worst: O(n²)</div>
+<p><strong>Example:</strong> [4,2,7,3], Pivot=4 → Left:[2,3] Right:[7] → [2,3,4,7]</p>
+
+<hr/>
+
+<h3>6. Greedy — Knapsack Problem</h3>
+<div class="def-box">Maximize profit under weight constraint. Items can be taken fractionally. Choose by highest value/weight ratio.</div>
+<p><strong>Input:</strong> val[] = [60, 100, 120], wt[] = [10, 20, 30], capacity = 50</p>
+<p><strong>Output:</strong> 240 (take items of 10kg, 20kg, and 2/3 of 30kg)</p>
+
+<h3>7. Job Scheduling with Deadlines</h3>
+<div class="def-box">Schedule jobs to maximize profit within deadlines. Always pick the highest profit job first, then schedule as late as possible before its deadline.</div>
+<h4>Algorithm</h4>
+<ol>
+  <li>Sort jobs by profit (high → low)</li>
+  <li>Create array of time slots</li>
+  <li>For each job: find deadline slot; if free → assign; else check previous slot</li>
+</ol>
+<div class="complexity">Sorting: O(n log n) &nbsp;&nbsp; Scheduling: O(n²)</div>
+
+<h3>8. Optimal Merge Pattern</h3>
+<div class="def-box">Merge files with minimum total cost. Always merge the two smallest files first (use Min Heap).</div>
+<p><strong>Example:</strong> Files [10, 20, 30, 40]: 10+20=30, 30+30=60, 40+60=100 → Total = 190</p>
+<div class="complexity">O(n log n)</div>
+
+<h3>9. Huffman Coding</h3>
+<div class="def-box">Data compression using variable-length binary codes. Frequent characters get shorter codes; rare characters get longer codes.</div>
+<h4>Algorithm</h4>
+<ol>
+  <li>Create nodes for each character</li>
+  <li>Insert into min heap (priority queue)</li>
+  <li>Repeat: Remove 2 smallest, create new node (sum), insert back</li>
+  <li>Build binary tree; assign 0 = left, 1 = right</li>
+</ol>
+<div class="complexity">O(n log n)</div>
+<div class="callout tip">High frequency → shorter codes &nbsp;|&nbsp; Low frequency → longer codes</div>
+
+<h3>10. Activity Scheduling</h3>
+<div class="def-box">Select the maximum number of non-overlapping activities. Always select the activity that finishes earliest — it leaves more time for remaining activities.</div>
+<ol>
+  <li>Sort activities by finish time</li>
+  <li>Select first activity</li>
+  <li>For each next activity: if start ≥ last finish → select it</li>
+</ol>
+<div class="complexity">Sorting: O(n log n) &nbsp;&nbsp; Selection: O(n)</div>
+
+<h3>11. BFS (Breadth First Search)</h3>
+<div class="def-box">Traverses graph level by level using a Queue (FIFO).</div>
+<p><strong>Order:</strong> A → B → C → D → E → F</p>
+<div class="complexity">O(V + E)</div>
+<h4>Use Cases</h4>
+<ul><li>Shortest path (unweighted graph)</li><li>Social networks</li><li>Web crawling</li></ul>
+
+<h3>12. DFS (Depth First Search)</h3>
+<div class="def-box">Traverses graph deeply before backtracking, using a Stack or Recursion.</div>
+<p><strong>Order:</strong> A → B → D → E → C → F</p>
+<div class="complexity">O(V + E)</div>
+<h4>Use Cases</h4>
+<ul><li>Cycle detection</li><li>Path finding</li><li>Maze solving</li></ul>
+
+<h3>13. Prim's Algorithm (MST)</h3>
+<div class="def-box">Build Minimum Spanning Tree by adding the smallest edge from visited nodes. Uses a greedy approach with priority queue.</div>
+
+<h3>14. Kruskal's Algorithm (MST)</h3>
+<div class="def-box">Select the smallest edges without forming cycles. Sort edges → pick smallest → avoid cycles.</div>
+
+<h3>15. Travelling Salesperson Problem (TSP)</h3>
+<div class="def-box">Find shortest route visiting all cities exactly once and returning to start.</div>
+<div class="callout warn"><strong>NP-Hard problem</strong> — No efficient solution for large inputs.</div>
+
+<h4>Summary Table</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Category</th><th>Algorithms</th></tr>
+  <tr><td>Brute Force</td><td>Bubble Sort, Linear Search</td></tr>
+  <tr><td>Divide &amp; Conquer</td><td>Binary Search, Merge Sort, Quick Sort</td></tr>
+  <tr><td>Greedy</td><td>Knapsack, Job Scheduling, Huffman, Activity</td></tr>
+  <tr><td>Graph</td><td>BFS, DFS</td></tr>
+  <tr><td>MST</td><td>Prim's, Kruskal's</td></tr>
+  <tr><td>Optimization</td><td>TSP</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     UNIT IV
+══════════════════════════════════════ -->
+<div class="unit-banner u4" id="unit4">
+  <small>Unit IV</small>
+  <h2>Dynamic Programming</h2>
+  <p>0/1 Knapsack, Multistage Graph, Reliability Design, Floyd-Warshall, Matrix Chain Multiplication, LCS.</p>
+</div>
+
+<div class="def-box">
+  <strong>Dynamic Programming</strong> is a technique used to solve problems by breaking them into smaller <em>overlapping subproblems</em>, solving each once, and <em>storing the results</em> to avoid recomputation. Key properties: Overlapping Subproblems &amp; Optimal Substructure.
+</div>
+
+<h3>1. 0/1 Knapsack Problem</h3>
+<div class="def-box">Given items with weight and value, maximize profit without exceeding capacity. Each item is either taken (1) or not (0) — no fractions.</div>
+<h4>Steps</h4>
+<ol><li>Create DP table</li><li>Compare: Include item vs Exclude item</li><li>Take maximum</li></ol>
+<p><strong>Example:</strong> Items: Weight [1,2,3], Value [10,15,40], Capacity = 5 → Max Profit = 55</p>
+<pre>DP Table:
+W→  0  1  2  3  4  5
+Item 0: 0  0  0  0  0  0
+Item 1: 0 10 10 10 10 10
+Item 2: 0 10 15 25 25 25
+Item 3: 0 10 15 40 50 55</pre>
+<div class="complexity">Time: O(nW)</div>
+
+<h3>2. Multistage Graph</h3>
+<div class="def-box">A directed graph divided into stages; find the shortest path from source to destination by computing minimum costs backward from the destination.</div>
+<h4>Algorithm</h4>
+<pre>1. cost[n] = 0
+2. for i = n-1 to 1
+   cost[i] = infinity
+   for every vertex k adjacent to i
+       if weight(i,k) + cost[k] < cost[i]
+           cost[i] = weight(i,k) + cost[k]
+           d[i] = k
+3. Print path using d[]</pre>
+<div class="complexity">O(E) — each edge processed once</div>
+
+<h3>3. Reliability Design</h3>
+<div class="def-box">Maximize system reliability under cost constraints by adding redundant components. Uses DP to optimize under budget.</div>
+<p><strong>Formula (Parallel):</strong> R = 1 − (1 − R₁)(1 − R₂)</p>
+<p><strong>Example:</strong> Component R = 0.9 → Two parallel components: R = 1 − (0.1 × 0.1) = 0.99</p>
+
+<h3>4. Floyd-Warshall Algorithm</h3>
+<div class="def-box">Find shortest paths between ALL pairs of vertices in a weighted graph.</div>
+<p><strong>Formula:</strong> D[i][j] = min(D[i][j], D[i][k] + D[k][j])</p>
+<div class="complexity">O(n³)</div>
+
+<h3>5. Matrix Chain Multiplication</h3>
+<div class="def-box">Find the optimal way (minimum number of operations) to multiply a chain of matrices.</div>
+<p><strong>Example:</strong> A(10×20), B(20×30), C(30×40)</p>
+<ul>
+  <li>(AB)C → 10×20×30 + 10×30×40 = 18,000 operations</li>
+  <li>A(BC) → 20×30×40 + 10×20×40 = 32,000 operations</li>
+  <li><strong>Optimal = 18,000</strong></li>
+</ul>
+<div class="complexity">O(n³)</div>
+
+<h3>6. Longest Common Subsequence (LCS)</h3>
+<div class="def-box">Find the longest sequence present in both strings (not necessarily continuous).</div>
+<p><strong>Example:</strong> "ABCBDAB" and "BDCAB" → LCS = "BCAB" (length = 4)</p>
+<pre>DP Table:
+   B D C A B
+A: 0 0 0 1 1
+B: 1 1 1 1 2
+C: 1 1 2 2 2</pre>
+<div class="complexity">O(m × n)</div>
+
+<h4>Summary</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Problem</th><th>Technique</th><th>Complexity</th></tr>
+  <tr><td>0/1 Knapsack</td><td>DP</td><td>O(nW)</td></tr>
+  <tr><td>Multistage Graph</td><td>DP</td><td>O(n²)</td></tr>
+  <tr><td>Reliability Design</td><td>DP</td><td>Varies</td></tr>
+  <tr><td>Floyd-Warshall</td><td>DP</td><td>O(n³)</td></tr>
+  <tr><td>Matrix Chain</td><td>DP</td><td>O(n³)</td></tr>
+  <tr><td>LCS</td><td>DP</td><td>O(mn)</td></tr>
+</table>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     UNIT V
+══════════════════════════════════════ -->
+<div class="unit-banner u5" id="unit5">
+  <small>Unit V</small>
+  <h2>Backtracking &amp; Branch and Bound</h2>
+  <p>8 Queens, Graph Coloring, Hamiltonian Cycle, Knapsack (B&amp;B), TSP.</p>
+</div>
+
+<h3>Concept of Backtracking</h3>
+<div class="def-box">Build the solution step by step. If a step leads to a wrong solution, return back and try another option.</div>
+<div class="flow">
+  <span class="flow-step">Choose</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Explore</span><span class="flow-arrow">→</span>
+  <span class="flow-step">If Wrong → Backtrack</span><span class="flow-arrow">→</span>
+  <span class="flow-step">Try Another Choice</span>
+</div>
+<h4>Features</h4>
+<ul>
+  <li>Uses recursion</li>
+  <li>Follows Depth First Search (DFS)</li>
+  <li>Removes invalid solutions early (pruning)</li>
+</ul>
+<pre>Backtrack(solution):
+  if solution complete:
+    print solution
+    return
+  for each choice:
+    if choice valid:
+      choose
+      backtrack(next step)
+      undo choice</pre>
+
+<h3>1. Eight Queens Problem</h3>
+<div class="def-box">Place 8 queens on an 8×8 chessboard such that no two queens attack each other (no same row, column, or diagonal).</div>
+<h4>Algorithm</h4>
+<pre>PlaceQueen(row):
+  if row > 8:
+    print solution
+    return
+  for col = 1 to 8:
+    if safe(row, col):
+      place queen
+      PlaceQueen(row + 1)
+      remove queen</pre>
+<div class="complexity">O(N!)</div>
+<div class="cmp-grid">
+  <div class="cmp-card"><h5>Advantages</h5><ul><li>Efficient compared to brute force</li><li>Eliminates invalid positions early</li></ul></div>
+  <div class="cmp-card"><h5>State Space</h5><ul><li>Place queen per row</li><li>Backtrack if no safe position</li></ul></div>
+</div>
+
+<h3>2. Graph Coloring Problem</h3>
+<div class="def-box">Assign colors to all vertices of a graph such that no two adjacent vertices have the same color, using the minimum number of colors.</div>
+<h4>Algorithm</h4>
+<pre>GraphColor(vertex):
+  if all vertices colored:
+    print solution
+    return
+  for each color:
+    if safe:
+      assign color
+      GraphColor(next vertex)
+      remove color</pre>
+<div class="complexity">O(mⁿ) — m = colors, n = vertices</div>
+<h4>Applications</h4>
+<ul><li>Timetable scheduling</li><li>Register allocation in compilers</li><li>Map coloring</li><li>Frequency assignment</li></ul>
+
+<h3>3. Hamiltonian Cycle Problem</h3>
+<div class="def-box">Find a cycle in a graph that visits every vertex exactly once and returns to the starting vertex.</div>
+<p><strong>Example:</strong> A–B–C–D → Hamiltonian Cycle: A→B→C→D→A</p>
+<h4>Algorithm</h4>
+<pre>Hamiltonian(v):
+  if all vertices visited:
+    if edge to start exists:
+      print cycle
+    return
+  for each adjacent vertex:
+    if not visited:
+      mark visited
+      Hamiltonian(next)
+      unmark visited</pre>
+<div class="complexity">O(N!)</div>
+
+<hr/>
+
+<h3>Concept of Branch and Bound</h3>
+<div class="def-box">An optimization technique that systematically explores solutions and removes useless branches using bounds.</div>
+<div class="table-wrap">
+<table>
+  <tr><th>Term</th><th>Meaning</th></tr>
+  <tr><td>Branching</td><td>Dividing problem into subproblems</td></tr>
+  <tr><td>Bounding</td><td>Calculating best possible value from a node</td></tr>
+  <tr><td>Pruning</td><td>Removing non-promising branches</td></tr>
+</table>
+</div>
+
+<h4>Backtracking vs Branch &amp; Bound</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Backtracking</th><th>Branch &amp; Bound</th></tr>
+  <tr><td>Decision problems</td><td>Optimization problems</td></tr>
+  <tr><td>Feasibility function</td><td>Bounding function</td></tr>
+  <tr><td>Finds all solutions</td><td>Finds best solution</td></tr>
+  <tr><td>DFS based</td><td>BFS / Best First Search</td></tr>
+</table>
+</div>
+
+<h3>4. Knapsack (Branch &amp; Bound)</h3>
+<div class="def-box">Maximize profit without exceeding bag capacity, using branching (include/exclude) and bounding (upper bound calculation).</div>
+<h4>Algorithm</h4>
+<ol>
+  <li>Start from root</li>
+  <li>Calculate upper bound</li>
+  <li>Expand promising node</li>
+  <li>Ignore non-promising node (if bound &lt; current best)</li>
+  <li>Continue until best solution found</li>
+</ol>
+<div class="complexity">Worst: O(2ⁿ) — but pruning improves performance</div>
+
+<h3>5. Travelling Salesman Problem (TSP)</h3>
+<div class="def-box">Find the shortest possible route that visits every city exactly once and returns to the starting city.</div>
+<div class="callout warn"><strong>NP-Hard:</strong> For n cities, there are (n−1)! possible tours. For 10 cities: 362,880 tours!</div>
+<h4>Approaches</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Method</th><th>Idea</th></tr>
+  <tr><td>Brute Force</td><td>Try all possible paths</td></tr>
+  <tr><td>Dynamic Programming</td><td>Store repeated results</td></tr>
+  <tr><td>Branch and Bound</td><td>Reduce unnecessary paths</td></tr>
+  <tr><td>Greedy</td><td>Choose nearest city</td></tr>
+  <tr><td>Genetic Algorithm</td><td>Evolution-based approach</td></tr>
+</table>
+</div>
+<h4>B&amp;B in TSP</h4>
+<ol>
+  <li>Generate possible paths</li>
+  <li>Compute lower bound (estimate min possible cost)</li>
+  <li>Prune: if estimated cost &gt; current minimum → ignore branch</li>
+</ol>
+<div class="complexity">Worst: O(N!)</div>
+
+<hr/>
+
+<h4>Final Comparison</h4>
+<div class="table-wrap">
+<table>
+  <tr><th>Problem</th><th>Technique</th><th>Goal</th></tr>
+  <tr><td>8 Queens</td><td>Backtracking</td><td>Place queens safely</td></tr>
+  <tr><td>Graph Coloring</td><td>Backtracking</td><td>Color graph with min colors</td></tr>
+  <tr><td>Hamiltonian Cycle</td><td>Backtracking</td><td>Find Hamiltonian cycle</td></tr>
+  <tr><td>Knapsack</td><td>Branch &amp; Bound</td><td>Maximize profit</td></tr>
+  <tr><td>TSP</td><td>Branch &amp; Bound</td><td>Minimize travel cost</td></tr>
+</table>
+</div>
+
+<div class="cmp-grid">
+  <div class="cmp-card">
+    <h5>Advantages of Backtracking</h5>
+    <ul><li>Efficient pruning</li><li>Easy recursive implementation</li><li>Solves combinatorial problems</li></ul>
+  </div>
+  <div class="cmp-card">
+    <h5>Advantages of Branch &amp; Bound</h5>
+    <ul><li>Finds optimal solution</li><li>Reduces search space</li><li>Useful for optimization</li></ul>
+  </div>
+</div>
+
+</main>
+
+<footer style="text-align:center; padding:2rem; font-size:.8rem; color:#999; border-top:1px solid var(--border); margin-top:2rem;">
+  CLT Notes — Subject Code ACTPCNCL206T &nbsp;|&nbsp; Units I–V
+</footer>
+
+</body>
+</html>
